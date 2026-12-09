@@ -38,6 +38,7 @@ export const en: Dictionary = {
 	marquee: "Technologies and tools I use",
 	hero: {
 		eyebrow: "Hello, my name is",
+		tagline: ["From the first pixel", "to the last query."],
 		intro:
 			"Full stack developer with nearly 4 years of experience across a startup, a major French bank and a fully remote freelance role. I ship features end to end, from React to APIs (NestJS, Spring Boot) and databases.",
 		availability:
@@ -59,6 +60,24 @@ export const en: Dictionary = {
 			{ label: "Available for", value: "VIE · relocation worldwide" },
 			{ label: "Languages", value: "French (native) · professional English" },
 			{ label: "Work setup", value: "Fully remote or hybrid" },
+		],
+		principles: [
+			{
+				title: "A whole feature, not a ticket",
+				text: "I take a topic from the Figma mockup to production: the interface, the API, the queries and the tests.",
+			},
+			{
+				title: "The business before the code",
+				text: "I first try to understand what the feature is for and who uses it. That is what a Product Owner singled out in his recommendation.",
+			},
+			{
+				title: "Ship often, break nothing",
+				text: "Feature flags, automated tests, quality gates and CI/CD: that is what makes regular releases possible.",
+			},
+			{
+				title: "AI as a working tool",
+				text: "I use Claude Code every day and build my own tools with it: agents, scheduled routines, document generation.",
+			},
 		],
 	},
 	expertise: {
@@ -103,6 +122,8 @@ export const en: Dictionary = {
 		site: "Visit site",
 		privateNote: "Personal project · private code",
 		architecture: "Architecture",
+		context: "Context",
+		built: "What I built",
 		items: [
 			{
 				category: "SaaS · Freelance",
@@ -339,5 +360,5 @@ export const en: Dictionary = {
 			"Other",
 		],
 	},
-	footer: { tagline: "Paris & remote" },
+	footer: { tagline: "Paris & remote", backToTop: "Back to top" },
 };

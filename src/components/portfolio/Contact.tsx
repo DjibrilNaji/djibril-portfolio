@@ -6,21 +6,17 @@ import {
 	mailtoUrl,
 	sendContactMessage,
 } from "#/lib/contact";
-import { Eyebrow, external, Icon, type IconName, Panel, pillDark } from "./ui";
+import { LiquidOrb } from "./LiquidOrb";
+import { buttonSolid, container, external, Icon } from "./ui";
 
-const channels: { icon: IconName; label: string; href?: string }[] = [
-	{ icon: "mail", label: profile.email, href: `mailto:${profile.email}` },
-	{
-		icon: "linkedin",
-		label: "linkedin.com/in/djibrilnaji",
-		href: profile.linkedin,
-	},
-	{ icon: "github", label: "github.com/DjibrilNaji", href: profile.github },
-	{ icon: "mapPin", label: profile.location },
+const links = [
+	{ label: "LinkedIn", href: profile.linkedin },
+	{ label: "GitHub", href: profile.github },
 ];
 
 const field =
-	"w-full rounded-xl border border-field-border bg-field px-4 py-3 text-sm text-ink outline-none transition placeholder:text-muted focus:border-violet focus:ring-3 focus:ring-violet/15";
+	"w-full border-0 border-b border-ink/30 bg-transparent py-3 text-lg text-ink outline-none transition-colors placeholder:text-muted focus:border-accent";
+const fieldLabel = "label flex flex-col gap-1 text-muted";
 
 type Status = "idle" | "sending" | "sent" | "error";
 
@@ -59,125 +55,138 @@ export function Contact() {
 	}
 
 	return (
-		<Panel id="contact" className="relative overflow-hidden">
-			<div
-				aria-hidden="true"
-				className="pointer-events-none absolute -right-24 -bottom-24 size-80 rounded-full bg-[radial-gradient(circle_at_30%_30%,#ffffff_0%,#e4dcff_35%,#b8a6fb_70%,#9d8cf0_100%)] opacity-70 blur-[2px] dark:opacity-15"
-			/>
-			<div className="relative grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
-				<div className="flex flex-col gap-8">
-					<div className="flex flex-col gap-3">
-						<Eyebrow>{t.contact.eyebrow}</Eyebrow>
-						<h2 className="m-0 text-2xl leading-snug font-bold tracking-tight md:text-[28px]">
-							{t.contact.title[0]}
-							<br />
-							{t.contact.title[1]}
-						</h2>
-					</div>
-					<ul className="m-0 flex list-none flex-col gap-3 p-0">
-						{channels.map((channel) => {
-							const content = (
-								<>
-									<span className="glass-strong flex size-10 items-center justify-center rounded-xl text-ink">
-										<Icon name={channel.icon} />
-									</span>
-									<span className="text-sm font-medium">{channel.label}</span>
-								</>
-							);
-							return (
-								<li key={channel.label} className="flex items-center gap-2">
-									{channel.href ? (
-										<a
-											href={channel.href}
-											{...(channel.href.startsWith("http") ? external : {})}
-											className="flex min-h-11 items-center gap-3 hover:text-violet"
-										>
-											{content}
-										</a>
-									) : (
-										<span className="flex min-h-11 items-center gap-3">
-											{content}
-										</span>
-									)}
-									{channel.icon === "mail" && <CopyEmail />}
-								</li>
-							);
-						})}
-					</ul>
+		<section
+			id="contact"
+			aria-labelledby="contact-title"
+			className="inverse relative scroll-mt-16 overflow-hidden"
+		>
+			<div className={`${container} relative pt-20 md:pt-32`}>
+				<p className="label m-0 mb-12 flex items-center gap-4 border-t border-line pt-5 text-muted md:mb-20">
+					<span className="text-accent">07</span>
+					{t.contact.eyebrow}
+				</p>
+
+				<div className="relative">
+					<LiquidOrb
+						invert
+						className="absolute -top-40 -right-6 aspect-square w-[min(60vw,420px)] max-md:-top-32 max-md:-right-20"
+					/>
+					<h2
+						id="contact-title"
+						className="display reveal relative m-0 text-[clamp(3rem,9vw,9rem)]"
+					>
+						{t.contact.title[0]}
+						<br />
+						<span className="text-accent italic">{t.contact.title[1]}</span>
+					</h2>
 				</div>
 
-				<form
-					onSubmit={handleSubmit}
-					className="glass-strong flex flex-col gap-3 rounded-3xl p-5 md:p-6"
-				>
-					<div className="grid gap-3 sm:grid-cols-2">
-						<label className="flex flex-col gap-1.5 text-sm font-semibold text-body">
-							{t.contact.name}
-							<input
-								name="name"
-								required
-								autoComplete="name"
-								className={field}
-							/>
-						</label>
-						<label className="flex flex-col gap-1.5 text-sm font-semibold text-body">
-							{t.contact.email}
-							<input
-								name="email"
-								type="email"
-								required
-								autoComplete="email"
-								className={field}
-							/>
-						</label>
-					</div>
-					<label className="flex flex-col gap-1.5 text-sm font-semibold text-body">
-						{t.contact.project}
-						<select
-							name="project"
-							className={field}
-							defaultValue={t.contact.projectOptions[0]}
-						>
-							{t.contact.projectOptions.map((option) => (
-								<option key={option}>{option}</option>
+				<div className="mt-16 grid gap-14 md:mt-24 lg:grid-cols-12 lg:gap-10">
+					<div className="flex flex-col gap-8 lg:col-span-5">
+						<div className="flex flex-col items-start gap-3">
+							<a
+								href={`mailto:${profile.email}`}
+								className="display link text-[clamp(1.75rem,3.4vw,3rem)] break-all"
+							>
+								{profile.email}
+							</a>
+							<CopyEmail />
+						</div>
+						<ul className="m-0 flex list-none flex-col p-0">
+							{links.map((link) => (
+								<li key={link.label} className="border-t border-line">
+									<a
+										href={link.href}
+										{...external}
+										className="group flex min-h-14 items-center justify-between text-lg font-semibold"
+									>
+										{link.label}
+										<Icon
+											name="arrowUpRight"
+											className="transition-transform group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent"
+										/>
+									</a>
+								</li>
 							))}
-						</select>
-					</label>
-					<label className="flex flex-col gap-1.5 text-sm font-semibold text-body">
-						{t.contact.message}
-						<textarea
-							name="message"
-							required
-							rows={4}
-							className={`${field} resize-y`}
+							<li className="label flex min-h-14 items-center border-t border-line text-muted">
+								{profile.location}
+							</li>
+						</ul>
+					</div>
+
+					<form
+						onSubmit={handleSubmit}
+						className="flex flex-col gap-6 lg:col-span-6 lg:col-start-7"
+					>
+						<div className="grid gap-6 sm:grid-cols-2">
+							<label className={fieldLabel}>
+								{t.contact.name}
+								<input
+									name="name"
+									required
+									autoComplete="name"
+									className={field}
+								/>
+							</label>
+							<label className={fieldLabel}>
+								{t.contact.email}
+								<input
+									name="email"
+									type="email"
+									required
+									autoComplete="email"
+									className={field}
+								/>
+							</label>
+						</div>
+						<label className={fieldLabel}>
+							{t.contact.project}
+							<select
+								name="project"
+								className={`${field} [&>option]:text-black`}
+								defaultValue={t.contact.projectOptions[0]}
+							>
+								{t.contact.projectOptions.map((option) => (
+									<option key={option}>{option}</option>
+								))}
+							</select>
+						</label>
+						<label className={fieldLabel}>
+							{t.contact.message}
+							<textarea
+								name="message"
+								required
+								rows={3}
+								className={`${field} resize-y`}
+							/>
+						</label>
+						{/* Honeypot: bots fill it, Web3Forms drops those submissions */}
+						<input
+							type="checkbox"
+							name="botcheck"
+							tabIndex={-1}
+							autoComplete="off"
+							aria-hidden="true"
+							className="hidden"
 						/>
-					</label>
-					{/* Honeypot: bots fill it, Web3Forms drops those submissions */}
-					<input
-						type="checkbox"
-						name="botcheck"
-						tabIndex={-1}
-						autoComplete="off"
-						aria-hidden="true"
-						className="hidden"
-					/>
-					<button
-						type="submit"
-						disabled={status === "sending"}
-						className={`${pillDark} mt-1 justify-center disabled:opacity-60 sm:self-start sm:px-10`}
-					>
-						{status === "sending" ? t.contact.sending : t.contact.submit}{" "}
-						<Icon name="send" size={16} />
-					</button>
-					<output
-						className={`m-0 block text-sm font-medium ${status === "error" ? "text-red-600 dark:text-red-400" : "text-mint-ink"}`}
-					>
-						{status === "sent" && t.contact.sent}
-						{status === "error" && t.contact.error}
-					</output>
-				</form>
+						<button
+							type="submit"
+							disabled={status === "sending"}
+							className={`${buttonSolid} justify-center disabled:opacity-60 sm:self-start sm:px-10`}
+						>
+							{status === "sending" ? t.contact.sending : t.contact.submit}{" "}
+							<Icon name="send" size={16} />
+						</button>
+						<output className="m-0 block text-sm font-medium text-accent">
+							{status === "sent" && t.contact.sent}
+							{status === "error" && t.contact.error}
+						</output>
+					</form>
+				</div>
 			</div>
-		</Panel>
+
+			<Footer />
+		</section>
 	);
 }
 
@@ -199,7 +208,7 @@ function CopyEmail() {
 		<button
 			type="button"
 			onClick={copy}
-			className="inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-xs font-semibold text-violet ring-1 ring-line transition hover:bg-violet-soft"
+			className="label inline-flex min-h-11 items-center gap-2 rounded-full border border-line px-4 text-muted transition hover:border-ink hover:text-ink"
 		>
 			<Icon name={copied ? "check" : "copy"} size={14} />
 			<span aria-live="polite">
@@ -209,17 +218,26 @@ function CopyEmail() {
 	);
 }
 
-export function Footer() {
+// The page signs off with the name, set as wide as the screen allows.
+function Footer() {
 	const { t } = useI18n();
 
 	return (
-		<footer className="flex flex-wrap items-center justify-between gap-3 px-2 py-6 text-sm text-muted">
-			<span>
-				© {new Date().getFullYear()} {profile.firstName} {profile.lastName}
-			</span>
-			<span>
-				{profile.title} · {t.footer.tagline}
-			</span>
+		<footer className={`${container} mt-24 md:mt-36`}>
+			<div className="label flex flex-wrap items-center justify-between gap-3 border-t border-line py-5 text-muted">
+				<span>
+					© {new Date().getFullYear()} · {profile.title} · {t.footer.tagline}
+				</span>
+				<a href="#top" className="link inline-flex min-h-11 items-center gap-2">
+					{t.footer.backToTop} <span aria-hidden="true">↑</span>
+				</a>
+			</div>
+			<p
+				aria-hidden="true"
+				className="display wordmark m-0 text-center text-[19.5vw] leading-[0.85] whitespace-nowrap select-none min-[1440px]:text-[281px]"
+			>
+				{profile.firstName} <span className="italic">{profile.lastName}</span>
+			</p>
 		</footer>
 	);
 }

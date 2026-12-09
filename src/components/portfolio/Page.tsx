@@ -1,15 +1,14 @@
 import { profile, siteUrl } from "#/data/portfolio";
 import { dictionaries, I18nProvider, type Lang, langPaths } from "#/i18n";
 import { About } from "./About";
-import { CursorGlow, StackMarquee } from "./Ambient";
-import { Contact, Footer } from "./Contact";
+import { StackMarquee } from "./Ambient";
+import { Contact } from "./Contact";
 import { Experience } from "./Experience";
 import { Expertise } from "./Expertise";
 import { Header } from "./Header";
 import { Hero } from "./Hero";
 import { Projects } from "./Projects";
 import { Testimonials } from "./Testimonials";
-import { container } from "./ui";
 
 export function PortfolioPage({ lang }: { lang: Lang }) {
 	const t = dictionaries[lang];
@@ -22,27 +21,17 @@ export function PortfolioPage({ lang }: { lang: Lang }) {
 			>
 				{t.skipLink}
 			</a>
-			<CursorGlow />
-			<div className="pb-4">
-				<Header />
-				<main
-					id="main"
-					tabIndex={-1}
-					className={`${container} mt-8 flex flex-col gap-4 outline-none md:mt-10`}
-				>
-					<Hero />
-					<StackMarquee />
-					<About />
-					<Expertise />
-					<Projects />
-					<Experience />
-					<Testimonials />
-					<Contact />
-				</main>
-				<div className={container}>
-					<Footer />
-				</div>
-			</div>
+			<Header />
+			<main id="main" tabIndex={-1} className="outline-none">
+				<Hero />
+				<StackMarquee />
+				<About />
+				<Expertise />
+				<Projects />
+				<Experience />
+				<Testimonials />
+				<Contact />
+			</main>
 		</I18nProvider>
 	);
 }
@@ -94,14 +83,6 @@ export function portfolioHead(lang: Lang) {
 			{ rel: "alternate", hrefLang: "fr", href: absolute(langPaths.fr) },
 			{ rel: "alternate", hrefLang: "en", href: absolute(langPaths.en) },
 			{ rel: "alternate", hrefLang: "x-default", href: absolute(langPaths.fr) },
-			{
-				rel: "preload",
-				as: "image",
-				href: "/djibril-720.webp",
-				imageSrcSet: profile.photoSrcSet,
-				imageSizes: profile.photoSizes,
-				fetchPriority: "high" as const,
-			},
 		],
 		scripts: [
 			{ type: "application/ld+json", children: JSON.stringify(person) },
