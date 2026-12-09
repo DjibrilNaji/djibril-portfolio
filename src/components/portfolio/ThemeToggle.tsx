@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useI18n } from "#/i18n";
-import { Icon } from "./ui";
+import { Icon, iconButton } from "./ui";
 
 type Theme = "light" | "dark";
 
@@ -66,7 +66,7 @@ export function ThemeToggle() {
 			onClick={toggleTheme}
 			aria-label={isDark ? t.theme.toLight : t.theme.toDark}
 			aria-pressed={isDark}
-			className="glass-strong inline-flex size-11 shrink-0 items-center justify-center rounded-full text-ink transition hover:bg-hover-surface"
+			className={iconButton}
 		>
 			<Icon name={isDark ? "sun" : "moon"} />
 		</button>
