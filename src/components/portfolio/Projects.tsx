@@ -1,127 +1,151 @@
 import { profile, projects } from "#/data/portfolio";
 import { useI18n } from "#/i18n";
-import {
-	cardPointer,
-	external,
-	Icon,
-	Panel,
-	pillGlass,
-	SectionHeading,
-} from "./ui";
+import { buttonLine, buttonSolid, external, Icon, Section } from "./ui";
 
-// One flat tint per card header, cycling; the text colours keep 4.5:1 on each.
-const tints = ["bg-lilac", "bg-mint", "bg-sky", "bg-peach", "bg-violet-soft"];
+const pad = (n: number) => String(n).padStart(2, "0");
 
-const actionLink =
-	"inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-semibold transition";
-
+// An index of case studies. Native <details name> keeps one open at a time,
+// works without JavaScript and stays keyboard-accessible.
 export function Projects() {
 	const { t } = useI18n();
 
 	return (
-		<Panel id="projets">
-			<SectionHeading
-				eyebrow={t.projects.eyebrow}
-				action={
-					<a
-						href={`${profile.github}?tab=repositories`}
-						{...external}
-						className={pillGlass}
-					>
-						{t.projects.cta} <Icon name="arrowUpRight" size={16} />
-					</a>
-				}
-			>
+		<Section id="projets" index="03" label={t.projects.eyebrow}>
+			<h2 className="display reveal m-0 mb-12 text-[clamp(2.75rem,6.5vw,6rem)] md:mb-20">
 				{t.projects.title}
-			</SectionHeading>
-			<div className="grid gap-4 md:grid-cols-2">
+			</h2>
+
+			<div className="border-b border-ink">
 				{projects.map((project, i) => {
 					const text = t.projects.items[i];
 					return (
-						<article
+						<details
 							key={project.name}
-							{...cardPointer}
-							className={`glass-strong spot tilt group flex flex-col overflow-hidden rounded-3xl p-2 ${project.featured ? "md:col-span-2" : ""}`}
+							name="case"
+							open={i === 0}
+							className="case group border-t border-ink"
+							style={{ "--hue": project.hue } as React.CSSProperties}
 						>
-							<div
-								className={`flex flex-col gap-3 rounded-[18px] px-5 py-4 ${tints[i % tints.length]}`}
-							>
-								<span className="text-xs font-semibold tracking-[0.08em] text-body uppercase">
-									{t.projects.architecture}
+							<summary className="grid grid-cols-[auto_1fr_auto] items-baseline gap-x-4 py-5 md:grid-cols-12 md:gap-x-10 md:py-7">
+								<span className="label text-muted md:col-span-1">
+									{pad(i + 1)}
 								</span>
-								<ol className="m-0 flex list-none flex-wrap items-center gap-x-1.5 gap-y-2 p-0">
-									{project.layers.map((layer, j) => (
-										<li key={layer} className="flex items-center gap-1.5">
-											{j > 0 && (
-												<Icon
-													name="chevronRight"
-													size={14}
-													className="shrink-0 text-muted"
-												/>
-											)}
-											<span className="layer rounded-lg bg-white/80 px-2.5 py-1 text-xs font-semibold text-[#0f1222] shadow-sm dark:bg-black/30 dark:text-ink">
-												{layer}
+								<h3 className="display m-0 text-[clamp(2rem,5.5vw,4.75rem)] transition-transform duration-500 ease-out-expo group-open:italic group-hover:translate-x-3 md:col-span-7">
+									{project.name}
+								</h3>
+								<span className="label col-start-2 text-muted md:col-span-3 md:col-start-auto">
+									{text.category}
+								</span>
+								<span className="col-start-3 row-start-1 self-center justify-self-end text-ink transition-transform duration-500 ease-out-expo group-open:rotate-45 md:col-span-1 md:col-start-auto md:row-start-auto">
+									<Icon name="plus" size={28} />
+								</span>
+							</summary>
+
+							<div className="grid gap-10 pt-4 pb-12 md:grid-cols-12 md:gap-x-10 md:pb-16">
+								<div className="flex flex-col gap-8 md:col-span-6 md:col-start-2">
+									<div>
+										<h4 className="label m-0 mb-3 text-muted">
+											{t.projects.context}
+										</h4>
+										<p className="m-0 text-lg leading-relaxed">
+											{text.description}
+										</p>
+									</div>
+									<div>
+										<h4 className="label m-0 mb-3 text-muted">
+											{t.projects.built}
+										</h4>
+										<ol className="m-0 list-none p-0">
+											{text.highlights.map((highlight, j) => (
+												<li
+													key={highlight}
+													className="flex gap-4 border-t border-line py-3 leading-relaxed text-body"
+												>
+													<span className="label mt-1 text-accent">
+														{pad(j + 1)}
+													</span>
+													{highlight}
+												</li>
+											))}
+										</ol>
+									</div>
+									<div className="flex flex-wrap items-center gap-3">
+										{project.site && (
+											<a
+												href={project.site}
+												{...external}
+												className={buttonSolid}
+											>
+												{t.projects.site} <Icon name="arrowUpRight" size={16} />
+											</a>
+										)}
+										{project.code && (
+											<a
+												href={project.code}
+												{...external}
+												className={buttonLine}
+											>
+												<Icon name="github" size={16} /> {t.projects.code}
+											</a>
+										)}
+										{!project.site && !project.code && (
+											<span className="label text-muted normal-case">
+												{text.note ?? t.projects.privateNote}
 											</span>
-										</li>
-									))}
-								</ol>
-							</div>
-							<div className="flex flex-1 flex-col gap-4 px-4 pt-5 pb-4">
-								<div className="flex flex-col gap-1">
-									<h3 className="m-0 text-xl font-bold tracking-tight">
-										{project.name}
-									</h3>
-									<span className="text-sm font-semibold text-violet">
-										{text.category}
-									</span>
+										)}
+									</div>
 								</div>
-								<p className="m-0 text-sm leading-relaxed text-body">
-									{text.description}
-								</p>
-								<ul
-									className={`m-0 grid list-none gap-2 p-0 text-sm leading-relaxed ${project.featured ? "lg:grid-cols-3 lg:gap-6" : ""}`}
-								>
-									{text.highlights.map((highlight) => (
-										<li key={highlight} className="flex gap-2.5">
-											<Icon
-												name="check"
-												size={16}
-												className="mt-0.5 shrink-0 text-violet"
-											/>
-											<span>{highlight}</span>
-										</li>
-									))}
-								</ul>
-								<div className="mt-auto flex flex-wrap items-center gap-2 pt-1">
-									{project.site && (
-										<a
-											href={project.site}
-											{...external}
-											className={`${actionLink} bg-ink text-on-ink hover:bg-ink-hover`}
-										>
-											{t.projects.site} <Icon name="arrowUpRight" size={15} />
-										</a>
-									)}
-									{project.code && (
-										<a
-											href={project.code}
-											{...external}
-											className={`${actionLink} glass-strong text-ink hover:bg-hover-surface`}
-										>
-											<Icon name="github" size={16} /> {t.projects.code}
-										</a>
-									)}
-									{!project.site && !project.code && (
-										<span className="inline-flex min-h-10 items-center text-sm font-medium text-muted">
-											{text.note ?? t.projects.privateNote}
-										</span>
-									)}
-								</div>
+
+								<Architecture
+									layers={project.layers}
+									label={t.projects.architecture}
+								/>
 							</div>
-						</article>
+						</details>
 					);
 				})}
 			</div>
-		</Panel>
+
+			<a
+				href={`${profile.github}?tab=repositories`}
+				{...external}
+				className={`${buttonLine} mt-10`}
+			>
+				{t.projects.cta} <Icon name="arrowUpRight" size={16} />
+			</a>
+		</Section>
+	);
+}
+
+// The project's identity: its real architecture, front to back, in its own colour,
+// with a request travelling down the stack.
+function Architecture({ layers, label }: { layers: string[]; label: string }) {
+	return (
+		<div className="arch relative self-start p-6 md:col-span-4 md:col-start-9 md:p-8">
+			<h4 className="label m-0 mb-6 opacity-70">{label}</h4>
+			<ol className="relative m-0 list-none p-0">
+				<span
+					aria-hidden="true"
+					className="absolute top-2 bottom-2 left-[5px] w-px bg-current opacity-30"
+				/>
+				<span aria-hidden="true" className="absolute top-2 bottom-2 left-0">
+					<span
+						className="packet absolute left-0 -mt-[5px] size-[11px] rounded-full"
+						style={{ background: "oklch(0.6 0.2 var(--hue))" }}
+					/>
+				</span>
+				{layers.map((layer, i) => (
+					<li key={layer} className="relative flex flex-col py-3 pl-8">
+						<span
+							aria-hidden="true"
+							className="absolute top-1/2 left-0 size-[11px] -translate-y-1/2 rounded-full border border-current"
+							style={{ background: "var(--arch-bg)" }}
+						/>
+						<span className="label opacity-60">L{i + 1}</span>
+						<span className="display text-3xl leading-tight">{layer}</span>
+					</li>
+				))}
+			</ol>
+		</div>
 	);
 }
