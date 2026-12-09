@@ -1,7 +1,7 @@
 // Language-neutral data. Every translated string lives in src/i18n/{fr,en}.ts,
 // in lists that line up by index with the ones below.
 
-export const siteUrl = "https://djibril-portfolio-nine.vercel.app";
+export const siteUrl = "https://najidjibril.vercel.app";
 
 export const profile = {
 	firstName: "Djibril",
