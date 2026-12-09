@@ -24,6 +24,7 @@ export type Dictionary = {
 		about: string;
 		expertise: string;
 		projects: string;
+		architecture: string;
 		experience: string;
 		reviews: string;
 		contact: string;
@@ -46,8 +47,8 @@ export type Dictionary = {
 	marquee: string;
 	hero: {
 		eyebrow: string;
-		/** The one-line statement, split where the hero breaks it. */
-		tagline: [string, string];
+		/** One sentence a recruiter reads in five seconds. */
+		pitch: string;
 		intro: string;
 		availability: string;
 		ctaProjects: string;
@@ -69,9 +70,22 @@ export type Dictionary = {
 		eyebrow: string;
 		title: string;
 		intro: string;
-		provenAt: string;
+		usedOn: string;
 		toolsLabel: string;
-		items: { title: string; description: string; proof: string }[];
+		items: { title: string; description: string }[];
+	};
+	engineering: {
+		eyebrow: string;
+		title: string;
+		intro: string;
+		viewFile: string;
+		items: {
+			title: string;
+			source: string;
+			text: string;
+			/** Nodes of the flow diagram, in order. */
+			steps: string[];
+		}[];
 	};
 	projects: {
 		eyebrow: string;
@@ -83,6 +97,7 @@ export type Dictionary = {
 		architecture: string;
 		context: string;
 		built: string;
+		quality: string;
 		items: {
 			category: string;
 			description: string;

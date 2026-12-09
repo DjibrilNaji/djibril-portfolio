@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { testimonialAuthors } from "#/data/portfolio";
 import { useI18n } from "#/i18n";
-import { Icon, iconButton, Section } from "./ui";
+import { Icon, iconButton, Section, SectionIntro } from "./ui";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-// One voice at a time, set large: a recommendation deserves the full width.
+// One recommendation at a time, with its author and context.
 export function Testimonials() {
 	const { t } = useI18n();
 	const [index, setIndex] = useState(0);
@@ -14,30 +14,22 @@ export function Testimonials() {
 	const move = (delta: number) => setIndex((i) => (i + delta + total) % total);
 
 	return (
-		<Section id="avis" index="06" label={t.testimonials.eyebrow}>
-			<h2 className="sr-only">{t.testimonials.title}</h2>
-			<figure className="m-0" aria-live="polite">
-				<span
-					aria-hidden="true"
-					className="display block h-[0.5em] text-[clamp(6rem,16vw,14rem)] text-accent"
-				>
-					“
-				</span>
+		<Section id="avis" index="07" label={t.testimonials.eyebrow}>
+			<SectionIntro title={t.testimonials.title} />
+			<figure className="panel m-0 p-5 md:p-8" aria-live="polite">
 				{/* keyed so each quote replays the entrance */}
 				<blockquote
 					key={index}
-					className="display rise m-0 max-w-[22ch] text-[clamp(2rem,5.2vw,5rem)] leading-[1.02] [--i:-3]"
+					className="rise m-0 max-w-[65ch] text-lg leading-relaxed md:text-xl md:leading-relaxed"
 				>
-					{item.quote}
+					“{item.quote}”
 				</blockquote>
-				<figcaption className="mt-10 flex flex-wrap items-end justify-between gap-6 border-t border-line pt-5">
+				<figcaption className="mt-6 flex flex-wrap items-end justify-between gap-4 border-t border-line pt-5">
 					<span className="flex flex-col gap-1">
-						<span className="text-lg font-semibold">
-							{testimonialAuthors[index]}
-						</span>
-						<span className="label text-muted normal-case">{item.context}</span>
+						<span className="font-semibold">{testimonialAuthors[index]}</span>
+						<span className="text-sm text-muted">{item.context}</span>
 					</span>
-					<span className="flex items-center gap-3">
+					<span className="flex items-center gap-2">
 						<span className="label mr-2 text-muted">
 							{pad(index + 1)} / {pad(total)}
 						</span>

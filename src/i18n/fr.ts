@@ -13,6 +13,7 @@ export const fr: Dictionary = {
 		about: "À propos",
 		expertise: "Expertise",
 		projects: "Projets",
+		architecture: "Architecture",
 		experience: "Expérience",
 		reviews: "Avis",
 		contact: "Contact",
@@ -38,7 +39,8 @@ export const fr: Dictionary = {
 	marquee: "Technologies et outils que j'utilise",
 	hero: {
 		eyebrow: "Bonjour, je m'appelle",
-		tagline: ["Du premier pixel", "à la dernière requête."],
+		pitch:
+			"Je conçois, développe et mets en production des applications web complètes : interfaces React, APIs NestJS et Spring Boot, bases PostgreSQL, tests et CI/CD.",
 		intro:
 			"Développeur full stack avec près de 4 ans d'expérience entre une startup, une grande banque française et une mission freelance 100 % à distance. Je livre des fonctionnalités de bout en bout, de React aux APIs (NestJS, Spring Boot) et aux bases de données.",
 		availability:
@@ -81,42 +83,100 @@ export const fr: Dictionary = {
 		],
 	},
 	expertise: {
-		eyebrow: "Expertise",
-		title: "Ce que je sais construire",
+		eyebrow: "Stack technique",
+		title: "Ce que j'utilise, et où",
 		intro:
-			"Je travaille sur toute la chaîne d'une fonctionnalité : l'interface, l'API, la base de données, puis les tests et la mise en production.",
-		provenAt: "Mis en pratique",
-		toolsLabel: "Au quotidien",
+			"Chaque technologie est rattachée au projet ou à l'entreprise où je m'en suis servi. Pas de pourcentage de maîtrise : le contexte parle mieux.",
+		usedOn: "Utilisé sur",
+		toolsLabel: "Méthodes et outils",
 		items: [
 			{
-				title: "Interfaces web",
+				title: "Frontend",
 				description:
-					"Interfaces denses en données qui restent rapides et lisibles : filtres partagés, vues détail, design system, du desktop au mobile.",
-				proof: "TrendTrack · Société Générale · JProject",
+					"Interfaces denses en données : filtres partagés, vues détail, design system, du desktop au mobile.",
 			},
 			{
-				title: "Back-end & APIs",
+				title: "Backend",
 				description:
 					"APIs REST structurées et sécurisées, de la modélisation des données à l'authentification.",
-				proof: "TrendTrack · Société Générale · Lootopia",
 			},
 			{
-				title: "Données",
+				title: "Bases de données",
 				description:
-					"Bases relationnelles et analytiques, requêtes sur de gros volumes, cache et files de tâches.",
-				proof: "TrendTrack · E-commerce AI Company",
+					"Bases relationnelles et analytiques, migrations versionnées, requêtes sur de gros volumes.",
 			},
 			{
-				title: "Qualité & livraison",
+				title: "Tests et qualité",
 				description:
-					"Tests automatisés, quality gates et CI/CD pour livrer souvent sans casser la production.",
-				proof: "Société Générale · TrendTrack",
+					"Tests unitaires et de bout en bout, quality gates avant chaque mise en production.",
+			},
+			{
+				title: "DevOps et livraison",
+				description:
+					"Intégration continue, conteneurs et livraison progressive derrière des feature flags.",
+			},
+		],
+	},
+	engineering: {
+		eyebrow: "Architecture et ingénierie",
+		title: "Comment je construis",
+		intro:
+			"Quatre mécanismes tirés de mes projets et de mes missions, tels qu'ils fonctionnent réellement.",
+		viewFile: "Voir le fichier sur GitHub",
+		items: [
+			{
+				title: "Authentification JWT avec double facteur",
+				source: "Lootopia · Spring Security",
+				text: "Le JWT est transmis dans un cookie et validé par un filtre Spring Security à chaque requête. Les sessions sont enregistrées en base et la connexion peut exiger un code envoyé par email.",
+				steps: [
+					"Requête",
+					"Cookie accessToken",
+					"JwtAuthFilter",
+					"SecurityContext",
+					"Contrôleur",
+				],
+			},
+			{
+				title: "Routeur IA avec repli local",
+				source: "E-commerce AI Company · FastAPI",
+				text: "Les tâches des agents passent par une file PostgreSQL qui reprend après un redémarrage. Le routeur appelle Gemini d'abord et bascule sur un modèle local si l'API ne répond plus.",
+				steps: [
+					"Tâche",
+					"File PostgreSQL",
+					"Worker",
+					"Gemini → Ollama",
+					"Résultat",
+				],
+			},
+			{
+				title: "Tableau de bord temps réel sans polling",
+				source: "E-commerce AI Company · Next.js",
+				text: "Chaque changement d'état en base est publié avec LISTEN/NOTIFY, puis poussé au navigateur par Server-Sent Events.",
+				steps: [
+					"Écriture en base",
+					"NOTIFY",
+					"LISTEN (API)",
+					"Server-Sent Events",
+					"Tableau de bord",
+				],
+			},
+			{
+				title: "Mise en production sécurisée",
+				source: "Société Générale · MyNPSC",
+				text: "Chaque évolution passe par des tests automatisés et un quality gate SonarQube avant le déploiement par la CI/CD GitHub.",
+				steps: [
+					"Pull request",
+					"Jest · Cypress · JUnit",
+					"Quality gate SonarQube",
+					"CI/CD GitHub",
+					"Production",
+				],
 			},
 		],
 	},
 	projects: {
 		eyebrow: "Projets",
-		title: "Ce que j'ai construit",
+		title: "Études de cas",
 		cta: "Tous mes dépôts GitHub",
 		code: "Voir le code",
 		site: "Voir le site",
@@ -124,6 +184,7 @@ export const fr: Dictionary = {
 		architecture: "Architecture",
 		context: "Contexte",
 		built: "Ce que j'ai construit",
+		quality: "Tests et outillage",
 		items: [
 			{
 				category: "SaaS · Freelance",

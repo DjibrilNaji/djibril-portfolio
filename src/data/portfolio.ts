@@ -33,64 +33,123 @@ export const trustedBy = [
 	{ name: "JProject", logo: null },
 ];
 
-// Language-neutral part of the "Expertise" section; titles, text and proof are in i18n.
+// The first technologies a recruiter should read, in the hero.
+export const coreStack = [
+	"React",
+	"TypeScript",
+	"Next.js",
+	"NestJS",
+	"Java",
+	"Spring Boot",
+	"PostgreSQL",
+];
+
+// Stack by domain. `where` names the project or company each technology was used on;
+// every entry was checked against the repos' dependency files or the CV.
 export const expertise = [
 	{
-		icon: "layout",
-		tone: "peach",
+		id: "frontend",
 		tech: [
-			"React",
-			"Next.js",
-			"TypeScript",
-			"TanStack",
-			"Tailwind CSS",
-			"Vue.js",
+			{ name: "React", where: "TrendTrack · Société Générale" },
+			{ name: "TypeScript", where: "TrendTrack · Société Générale" },
+			{ name: "Next.js", where: "VIE Radar · E-commerce AI Company · ÀIRNEIS" },
+			{ name: "TanStack (Router, Query)", where: "TrendTrack · Lootopia" },
+			{ name: "Remix", where: "Lootopia" },
+			{ name: "React Native · Expo", where: "Lootopia" },
+			{ name: "Vue.js", where: "JProject" },
+			{ name: "Zod", where: "Lootopia · Strategic Intelligence" },
+			{ name: "Tailwind CSS", where: "Portfolio" },
 		],
 	},
 	{
-		icon: "server",
-		tone: "lilac",
-		tech: ["Node.js", "NestJS", "Java", "Spring Boot", "Django", "REST"],
-	},
-	{
-		icon: "database",
-		tone: "sky",
-		tech: ["PostgreSQL", "ClickHouse", "Redis", "MongoDB", "SQL Server"],
-	},
-	{
-		icon: "shield",
-		tone: "mint",
+		id: "backend",
 		tech: [
-			"Jest",
-			"Vitest",
-			"Playwright",
-			"Cypress",
-			"JUnit",
-			"SonarQube",
-			"GitHub Actions",
-			"Docker",
+			{ name: "Java · Spring Boot", where: "Société Générale · Lootopia" },
+			{ name: "Spring Security · JWT", where: "Lootopia" },
+			{ name: "Spring Data JPA (Hibernate)", where: "Lootopia" },
+			{ name: "NestJS", where: "TrendTrack" },
+			{ name: "Node.js · Hono", where: "Strategic Intelligence" },
+			{ name: "Django REST", where: "JProject" },
+			{ name: "FastAPI", where: "E-commerce AI Company" },
 		],
 	},
-] as const;
+	{
+		id: "data",
+		tech: [
+			{
+				name: "PostgreSQL",
+				where: "TrendTrack · Société Générale · E-commerce AI Company",
+			},
+			{ name: "ClickHouse", where: "TrendTrack" },
+			{ name: "SQL Server", where: "Lootopia" },
+			{ name: "Liquibase", where: "Lootopia" },
+			{ name: "Kysely", where: "Strategic Intelligence" },
+			{ name: "SQLAlchemy · Alembic", where: "E-commerce AI Company" },
+			{ name: "MongoDB · Redis" },
+		],
+	},
+	{
+		id: "quality",
+		tech: [
+			{ name: "Jest", where: "Société Générale · Lootopia" },
+			{ name: "Cypress", where: "Société Générale · Lootopia" },
+			{ name: "JUnit · Mockito", where: "Société Générale" },
+			{ name: "SonarQube", where: "Société Générale" },
+			{ name: "Vitest", where: "Portfolio" },
+			{ name: "Playwright" },
+		],
+	},
+	{
+		id: "devops",
+		tech: [
+			{ name: "GitHub Actions · CI/CD", where: "Société Générale · Lootopia" },
+			{ name: "Docker", where: "JProject · Strategic Intelligence" },
+			{ name: "Feature flags · PostHog", where: "TrendTrack" },
+			{ name: "Vercel", where: "VIE Radar · Portfolio" },
+		],
+	},
+] satisfies { id: string; tech: { name: string; where?: string }[] }[];
 
 export const workingTools = [
 	"Scrum",
 	"Code review",
-	"CI/CD",
-	"Feature flags",
-	"PostHog",
 	"Figma",
 	"Linear",
 	"Jira",
 	"Claude Code",
 ];
 
+// Real excerpt shown in the engineering section (Lootopia, built as a pair).
+export const jwtFilter = {
+	file: "server/…/filter/JwtAuthFilter.java",
+	url: "https://github.com/DjibrilNaji/lootopia/blob/main/server/src/main/java/com/lootopia/server/filter/JwtAuthFilter.java",
+	code: `String jwt = extractTokenFromCookie(request);
+
+if (jwt == null) {
+  filterChain.doFilter(request, response);
+  return;
+}
+
+String userEmail = jwtService.extractUsername(jwt);
+
+if (userEmail != null
+    && SecurityContextHolder.getContext().getAuthentication() == null) {
+  UserDetails userDetails = userDetailsService.loadUserByUsername(userEmail);
+
+  if (jwtService.isTokenValid(jwt, userDetails)) {
+    var authToken = new UsernamePasswordAuthenticationToken(
+        userDetails, null, userDetails.getAuthorities());
+    SecurityContextHolder.getContext().setAuthentication(authToken);
+  }
+}`,
+};
+
 // `layers` draws the architecture diagram of each case study, front to back.
-// `hue` tints that diagram so every project has its own colour.
+// `quality` lists the tests and tooling found in the repo, when there are any.
 export type Project = {
 	name: string;
 	layers: string[];
-	hue: number;
+	quality?: string;
 	code?: string;
 	site?: string;
 };
@@ -99,40 +158,35 @@ export const projects: Project[] = [
 	{
 		name: "TrendTrack",
 		layers: ["React · TanStack", "NestJS", "PostgreSQL · ClickHouse"],
-		hue: 18,
 		site: "https://www.trendtrack.io/fr",
 	},
 	{
 		name: "E-commerce AI Company",
 		layers: ["Next.js 16", "FastAPI · worker", "PostgreSQL", "Gemini → Ollama"],
-		hue: 275,
 	},
 	{
 		name: "Lootopia",
 		layers: ["Remix · Expo AR", "Spring Boot", "SQL Server"],
-		hue: 150,
+		quality: "Jest · Cypress · GitHub Actions · Liquibase",
 		code: "https://github.com/DjibrilNaji/lootopia",
 	},
 	{
 		name: "VIE Radar",
 		layers: ["Vercel Cron", "Next.js 16", "Neon Postgres", "Claude Code"],
-		hue: 215,
 	},
 	{
 		name: "Civique Radar",
 		layers: ["Vercel Cron", "Next.js 16", "Neon Postgres", "Claude Code"],
-		hue: 195,
 	},
 	{
 		name: "ÀIRNEIS",
 		layers: ["Next.js", "Objection · Stripe", "PostgreSQL"],
-		hue: 40,
 		code: "https://github.com/DjibrilNaji/airneis-projet-sdv-b3",
 	},
 	{
 		name: "Strategic Intelligence",
 		layers: ["Next.js · Recharts", "Hono · Kysely", "PostgreSQL"],
-		hue: 330,
+		quality: "Zod · Docker Compose",
 		code: "https://github.com/DjibrilNaji/strategic-intelligence-dashboard",
 	},
 ];
