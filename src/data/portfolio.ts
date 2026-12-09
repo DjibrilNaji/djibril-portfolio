@@ -14,7 +14,7 @@ export const profile = {
 	// JPEG kept for social cards; the page itself loads the WebP variants.
 	photo: "/djibril.jpg",
 	photoSrcSet: "/djibril-480.webp 480w, /djibril-720.webp 720w",
-	photoSizes: "(min-width: 1024px) 420px, 90vw",
+	photoSizes: "(min-width: 1024px) 380px, (min-width: 640px) 420px, 90vw",
 	// Web3Forms access key (public by design). Empty = fall back to a mailto link.
 	contactFormKey: "e00cd3f5-eb36-4e6b-962e-ec5396398192",
 };
@@ -85,54 +85,48 @@ export const workingTools = [
 	"Claude Code",
 ];
 
-// `layers` draws the architecture diagram of each case study, front to back.
-// `hue` tints that diagram so every project has its own colour.
+// `layers` draws the architecture strip on each card, front to back.
+// `featured` = full-width card; the others share a 2-column grid so neighbours have equal width and height.
 export type Project = {
 	name: string;
 	layers: string[];
-	hue: number;
 	code?: string;
 	site?: string;
+	featured?: boolean;
 };
 
 export const projects: Project[] = [
 	{
 		name: "TrendTrack",
 		layers: ["React · TanStack", "NestJS", "PostgreSQL · ClickHouse"],
-		hue: 18,
 		site: "https://www.trendtrack.io/fr",
+		featured: true,
 	},
 	{
 		name: "E-commerce AI Company",
 		layers: ["Next.js 16", "FastAPI · worker", "PostgreSQL", "Gemini → Ollama"],
-		hue: 275,
 	},
 	{
 		name: "Lootopia",
 		layers: ["Remix · Expo AR", "Spring Boot", "SQL Server"],
-		hue: 150,
 		code: "https://github.com/DjibrilNaji/lootopia",
 	},
 	{
 		name: "VIE Radar",
 		layers: ["Vercel Cron", "Next.js 16", "Neon Postgres", "Claude Code"],
-		hue: 215,
 	},
 	{
 		name: "Civique Radar",
 		layers: ["Vercel Cron", "Next.js 16", "Neon Postgres", "Claude Code"],
-		hue: 195,
 	},
 	{
 		name: "ÀIRNEIS",
 		layers: ["Next.js", "Objection · Stripe", "PostgreSQL"],
-		hue: 40,
 		code: "https://github.com/DjibrilNaji/airneis-projet-sdv-b3",
 	},
 	{
 		name: "Strategic Intelligence",
 		layers: ["Next.js · Recharts", "Hono · Kysely", "PostgreSQL"],
-		hue: 330,
 		code: "https://github.com/DjibrilNaji/strategic-intelligence-dashboard",
 	},
 ];

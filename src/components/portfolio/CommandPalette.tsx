@@ -119,10 +119,12 @@ export function CommandPalette() {
 				onClick={show}
 				aria-label={t.palette.open}
 				aria-keyshortcuts="Meta+K Control+K"
-				className="hidden h-11 shrink-0 items-center gap-2 rounded-full border border-line pr-2.5 pl-3.5 text-muted transition hover:border-ink hover:text-ink sm:inline-flex"
+				className="glass-strong hidden h-11 shrink-0 items-center gap-2 rounded-full pr-2 pl-3.5 text-sm font-medium text-body transition hover:bg-hover-surface hover:text-ink xl:inline-flex"
 			>
 				<Icon name="search" size={16} />
-				<kbd className="label">{mod} K</kbd>
+				<kbd className="rounded-md bg-chip px-1.5 py-0.5 font-sans text-xs font-semibold ring-1 ring-line">
+					{mod} K
+				</kbd>
 			</button>
 
 			<dialog
@@ -132,7 +134,7 @@ export function CommandPalette() {
 					if (event.target === dialog.current) dialog.current.close();
 				}}
 				onKeyDown={onKeyDown}
-				className="palette m-auto mt-[12vh] w-[min(560px,calc(100vw-32px))] overflow-hidden rounded-2xl border border-line bg-ground p-0 text-ink shadow-2xl"
+				className="palette m-auto mt-[12vh] w-[min(560px,calc(100vw-32px))] overflow-hidden rounded-3xl border border-line bg-ground p-0 text-ink shadow-2xl"
 			>
 				<div className="flex items-center gap-3 border-b border-line px-5">
 					<Icon name="search" size={18} className="shrink-0 text-muted" />
@@ -167,8 +169,8 @@ export function CommandPalette() {
 							onClick={() => run(command)}
 							onKeyDown={(event) => event.key === "Enter" && run(command)}
 							onPointerMove={() => setActive(i)}
-							className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-lg px-3 text-sm font-medium ${
-								i === active ? "bg-ink text-on-ink" : "text-body"
+							className={`flex min-h-11 cursor-pointer items-center gap-3 rounded-xl px-3 text-sm font-medium ${
+								i === active ? "bg-violet-soft text-violet" : "text-body"
 							}`}
 						>
 							<Icon name={command.icon} size={16} className="shrink-0" />
@@ -181,7 +183,7 @@ export function CommandPalette() {
 						</p>
 					)}
 				</div>
-				<p className="label m-0 border-t border-line px-5 py-3 text-muted normal-case">
+				<p className="m-0 border-t border-line px-5 py-2.5 text-xs text-muted">
 					{t.palette.hint}
 				</p>
 			</dialog>

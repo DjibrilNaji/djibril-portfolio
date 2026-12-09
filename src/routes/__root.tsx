@@ -25,12 +25,12 @@ export const Route = createRootRoute({
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{
 				name: "theme-color",
-				content: "#f3f0e9",
+				content: "#eeeef5",
 				media: "(prefers-color-scheme: light)",
 			},
 			{
 				name: "theme-color",
-				content: "#0f0f0e",
+				content: "#0a0a13",
 				media: "(prefers-color-scheme: dark)",
 			},
 			{ name: "author", content: "Djibril Naji" },
@@ -66,8 +66,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 function NotFound() {
 	return (
 		<main className="mx-auto flex min-h-screen max-w-md flex-col items-start justify-center gap-4 px-6">
-			<p className="m-0 label text-accent">404</p>
-			<h1 className="m-0 display text-5xl">
+			<p className="m-0 text-sm font-semibold tracking-[0.12em] text-violet uppercase">
+				404
+			</p>
+			<h1 className="m-0 text-3xl font-bold tracking-tight">
 				Page introuvable · Page not found
 			</h1>
 			<Link

@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { PointerEvent, ReactNode } from "react";
 
 const iconPaths = {
 	arrowUpRight: (
@@ -68,8 +68,6 @@ const iconPaths = {
 		</>
 	),
 	check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
-	arrowDown: <path d="M12 5v14M6 13l6 6 6-6" />,
-	plus: <path d="M12 5v14M5 12h14" />,
 	search: (
 		<>
 			<circle cx="11" cy="11" r="7" />
@@ -124,51 +122,90 @@ export function Icon({
 	);
 }
 
+export const tones = {
+	peach: "bg-peach text-peach-ink",
+	lilac: "bg-lilac text-lilac-ink",
+	sky: "bg-sky text-sky-ink",
+	mint: "bg-mint text-mint-ink",
+} as const;
+
 // Spread on links leaving the site so the portfolio stays open in its own tab.
 export const external = {
 	target: "_blank",
 	rel: "noopener noreferrer",
 } as const;
 
-export const container = "mx-auto w-full max-w-[1440px] px-5 md:px-10";
+export const container = "mx-auto w-full max-w-[1200px] px-4 md:px-6";
 
-// Every section opens the same way: a hairline, its number and its name in mono.
-export function Section({
+export function Panel({
 	id,
-	index,
-	label,
 	children,
 	className = "",
 }: {
-	id: string;
-	index: string;
-	label: string;
+	id?: string;
 	children: ReactNode;
 	className?: string;
 }) {
 	return (
 		<section
 			id={id}
-			aria-labelledby={`${id}-label`}
-			className={`scroll-mt-16 ${className}`}
+			className={`glass reveal scroll-mt-28 rounded-[var(--radius-panel)] p-6 md:p-10 ${className}`}
 		>
-			<div className={`${container} py-20 md:py-32`}>
-				<p
-					id={`${id}-label`}
-					className="label m-0 mb-12 flex items-center gap-4 border-t border-line pt-5 text-muted md:mb-20"
-				>
-					<span className="text-accent">{index}</span>
-					{label}
-				</p>
-				{children}
-			</div>
+			{children}
 		</section>
 	);
 }
 
-const button =
-	"inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-sm font-semibold transition duration-300";
-export const buttonSolid = `${button} bg-ink text-on-ink hover:bg-accent hover:text-white`;
-export const buttonLine = `${button} border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-on-ink`;
-export const iconButton =
-	"inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-ink transition hover:border-ink";
+export function Eyebrow({ children }: { children: ReactNode }) {
+	return (
+		<p className="m-0 text-xs font-semibold tracking-[0.12em] text-violet uppercase">
+			{children}
+		</p>
+	);
+}
+
+export function SectionHeading({
+	eyebrow,
+	children,
+	action,
+}: {
+	eyebrow: string;
+	children: ReactNode;
+	action?: ReactNode;
+}) {
+	return (
+		<div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+			<div className="flex flex-col gap-2">
+				<Eyebrow>{eyebrow}</Eyebrow>
+				<h2 className="m-0 text-2xl font-bold tracking-tight md:text-[28px]">
+					{children}
+				</h2>
+			</div>
+			{action}
+		</div>
+	);
+}
+
+export const pillButton =
+	"inline-flex min-h-11 items-center gap-2.5 rounded-full px-5 text-sm font-semibold transition";
+export const pillDark = `${pillButton} bg-ink text-on-ink shadow-[var(--button-shadow)] hover:bg-ink-hover`;
+export const pillGlass = `${pillButton} glass-strong text-ink hover:bg-hover-surface`;
+
+// Pointer-follow light and tilt for cards (`.spot` / `.tilt` in styles.css read these).
+export const cardPointer = {
+	onPointerMove(event: PointerEvent<HTMLElement>) {
+		if (event.pointerType !== "mouse") return;
+		const el = event.currentTarget;
+		const r = el.getBoundingClientRect();
+		const x = (event.clientX - r.left) / r.width;
+		const y = (event.clientY - r.top) / r.height;
+		el.style.setProperty("--mx", `${x * 100}%`);
+		el.style.setProperty("--my", `${y * 100}%`);
+		el.style.setProperty("--rx", `${(0.5 - y) * 5}deg`);
+		el.style.setProperty("--ry", `${(x - 0.5) * 6}deg`);
+	},
+	onPointerLeave(event: PointerEvent<HTMLElement>) {
+		event.currentTarget.style.removeProperty("--rx");
+		event.currentTarget.style.removeProperty("--ry");
+	},
+};

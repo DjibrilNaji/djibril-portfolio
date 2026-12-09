@@ -46,8 +46,6 @@ export type Dictionary = {
 	marquee: string;
 	hero: {
 		eyebrow: string;
-		/** The one-line statement, split where the hero breaks it. */
-		tagline: [string, string];
 		intro: string;
 		availability: string;
 		ctaProjects: string;
@@ -63,7 +61,6 @@ export type Dictionary = {
 		text: string;
 		cta: string;
 		facts: { label: string; value: string }[];
-		principles: { title: string; text: string }[];
 	};
 	expertise: {
 		eyebrow: string;
@@ -81,8 +78,6 @@ export type Dictionary = {
 		site: string;
 		privateNote: string;
 		architecture: string;
-		context: string;
-		built: string;
 		items: {
 			category: string;
 			description: string;
@@ -126,5 +121,5 @@ export type Dictionary = {
 		copied: string;
 		projectOptions: string[];
 	};
-	footer: { tagline: string; backToTop: string };
+	footer: { tagline: string };
 };

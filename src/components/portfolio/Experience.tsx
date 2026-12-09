@@ -1,105 +1,94 @@
 import { educationSteps } from "#/data/portfolio";
 import { useI18n } from "#/i18n";
-import { external, Icon, Section } from "./ui";
+import { external, Icon, Panel, SectionHeading } from "./ui";
 
-// The career as a column you read down: dates stay pinned on the left
-// while the story of each role scrolls past, and the line fills as you go.
 export function Experience() {
 	const { t } = useI18n();
 
 	return (
 		<>
-			<Section id="experience" index="04" label={t.experience.eyebrow}>
-				<h2 className="display reveal m-0 mb-12 text-[clamp(2.75rem,6.5vw,6rem)] md:mb-20">
+			<Panel id="experience">
+				<SectionHeading eyebrow={t.experience.eyebrow}>
 					{t.experience.title}
-				</h2>
-
-				<ol className="relative m-0 list-none p-0 pl-6 md:pl-10">
-					<span
-						aria-hidden="true"
-						className="absolute inset-y-0 left-0 w-px bg-line"
-					/>
-					<span
-						aria-hidden="true"
-						className="timeline-progress absolute inset-y-0 left-0 w-px bg-accent"
-					/>
+				</SectionHeading>
+				<ol className="m-0 flex list-none flex-col gap-3 p-0">
 					{t.experience.items.map((item) =>
 						item.isBreak ? (
 							<li
 								key={item.company}
-								className="reveal display relative py-10 text-2xl text-muted italic [--pt:2.5rem] md:py-14 md:text-3xl md:[--pt:3.5rem]"
+								className="flex items-center gap-3 rounded-2xl border border-dashed border-dash px-5 py-3 text-sm text-muted"
 							>
-								<Dot hollow />
-								{item.company}
-								<span className="label mt-2 block not-italic">
-									{item.period}
-								</span>
+								<span className="font-semibold text-body">{item.period}</span>·
+								<span>{item.company}</span>
 							</li>
 						) : (
 							<li
 								key={item.company}
-								className="relative grid gap-6 border-t border-line py-10 [--pt:2.5rem] first:border-t-0 first:pt-0 first:[--pt:0rem] md:grid-cols-12 md:gap-10 md:py-16 md:[--pt:4rem] md:first:[--pt:0rem]"
+								className="glass-strong grid gap-5 rounded-3xl p-6 md:grid-cols-[220px_minmax(0,1fr)] md:gap-8"
 							>
-								<Dot />
-								<div className="flex flex-col gap-1 self-start md:sticky md:top-24 md:col-span-4">
-									<span className="label text-accent">{item.period}</span>
+								<div className="flex flex-col gap-2">
+									<span className="flex size-11 items-center justify-center rounded-xl bg-violet-soft text-violet">
+										<Icon name="briefcase" size={20} />
+									</span>
+									<span className="text-sm font-semibold text-violet">
+										{item.period}
+									</span>
 									{item.meta.map((line) => (
-										<span key={line} className="label text-muted normal-case">
+										<span key={line} className="text-sm text-muted">
 											{line}
 										</span>
 									))}
 								</div>
-								<div className="reveal flex flex-col gap-6 md:col-span-8">
-									<div>
-										<h3 className="display m-0 text-[clamp(2.25rem,5vw,4.25rem)]">
+								<div className="flex flex-col gap-4">
+									<div className="flex flex-col gap-1">
+										<h3 className="m-0 text-xl font-bold">
 											{item.url ? (
 												<a
 													href={item.url}
 													{...external}
-													className="group inline-flex items-baseline gap-2"
+													className="inline-flex items-center gap-1.5 hover:text-violet"
 												>
-													<span className="link">{item.company}</span>
-													<Icon
-														name="arrowUpRight"
-														size={24}
-														className="text-accent transition-transform group-hover:translate-x-1 group-hover:-translate-y-1"
-													/>
+													{item.company}
+													<Icon name="arrowUpRight" size={16} />
 												</a>
 											) : (
 												item.company
 											)}
 										</h3>
-										<p className="m-0 mt-2 text-lg font-semibold">
+										<span className="text-sm font-medium text-body">
 											{item.role}
-										</p>
+										</span>
 									</div>
 									{item.description && (
-										<p className="m-0 max-w-[60ch] text-lg leading-relaxed text-body">
+										<p className="m-0 text-sm leading-relaxed text-body">
 											{item.description}
 										</p>
 									)}
 									{item.missions && (
-										<ul className="m-0 list-none p-0">
+										<ul className="m-0 grid list-none gap-x-8 gap-y-2 p-0 text-sm leading-relaxed md:grid-cols-2">
 											{item.missions.map((mission) => (
-												<li
-													key={mission}
-													className="flex gap-4 border-t border-line py-3 leading-relaxed text-body"
-												>
-													<span aria-hidden="true" className="text-accent">
-														→
-													</span>
-													{mission}
+												<li key={mission} className="flex gap-2.5">
+													<span
+														className="mt-2 size-1.5 shrink-0 rounded-full bg-violet"
+														aria-hidden="true"
+													/>
+													<span>{mission}</span>
 												</li>
 											))}
 										</ul>
 									)}
 									{item.stack && (
 										<ul
+											className="m-0 flex list-none flex-wrap gap-2 p-0"
 											aria-label={t.experience.techLabel}
-											className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 font-mono text-sm text-muted"
 										>
 											{item.stack.map((tech) => (
-												<li key={tech}>{tech}</li>
+												<li
+													key={tech}
+													className="rounded-full bg-chip px-3 py-1 text-xs font-medium text-body ring-1 ring-line"
+												>
+													{tech}
+												</li>
 											))}
 										</ul>
 									)}
@@ -108,51 +97,38 @@ export function Experience() {
 						),
 					)}
 				</ol>
-			</Section>
+			</Panel>
 
-			<Section
-				id="formation"
-				index="05"
-				label={t.education.eyebrow}
-				className="bg-accent-soft"
-			>
-				<div className="grid gap-10 lg:grid-cols-12">
-					<h2 className="display reveal m-0 text-[clamp(2.5rem,5vw,4.5rem)] lg:col-span-5">
-						{t.education.title}
-					</h2>
-					<ol className="m-0 list-none p-0 lg:col-span-7">
-						{educationSteps.map((item, i) => (
-							<li
-								key={t.education.items[i].title}
-								className="reveal flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-t border-ink/20 py-5"
-							>
-								<div>
-									<h3 className="display m-0 text-3xl leading-tight">
-										{t.education.items[i].title}
-									</h3>
-									<p className="label m-0 mt-1 text-muted normal-case">
-										{t.education.items[i].detail}
-									</p>
-								</div>
-								{item.topOfClass && (
-									<span className="label text-accent">
-										✳ {t.education.topOfClass}
-									</span>
-								)}
-							</li>
-						))}
-					</ol>
-				</div>
-			</Section>
+			<Panel id="formation">
+				<SectionHeading eyebrow={t.education.eyebrow}>
+					{t.education.title}
+				</SectionHeading>
+				<ol className="glass-strong m-0 flex list-none flex-col rounded-3xl px-5 py-1 sm:px-6">
+					{educationSteps.map((item, i) => (
+						<li
+							key={t.education.items[i].title}
+							className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b border-line py-4 last:border-b-0"
+						>
+							<span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-violet-soft text-violet">
+								<Icon name="graduation" size={18} />
+							</span>
+							<div className="flex min-w-0 flex-1 flex-col">
+								<h3 className="m-0 text-base font-bold">
+									{t.education.items[i].title}
+								</h3>
+								<p className="m-0 text-sm text-muted">
+									{t.education.items[i].detail}
+								</p>
+							</div>
+							{item.topOfClass && (
+								<span className="ml-14 rounded-full bg-ink px-3 py-1 text-xs font-semibold text-on-ink sm:ml-0">
+									{t.education.topOfClass}
+								</span>
+							)}
+						</li>
+					))}
+				</ol>
+			</Panel>
 		</>
-	);
-}
-
-function Dot({ hollow = false }: { hollow?: boolean }) {
-	return (
-		<span
-			aria-hidden="true"
-			className={`absolute top-[calc(var(--pt)+0.3rem)] -left-6 size-[9px] -translate-x-1/2 rounded-full border border-accent md:-left-10 ${hollow ? "bg-ground" : "bg-accent"}`}
-		/>
 	);
 }

@@ -38,7 +38,6 @@ export const fr: Dictionary = {
 	marquee: "Technologies et outils que j'utilise",
 	hero: {
 		eyebrow: "Bonjour, je m'appelle",
-		tagline: ["Du premier pixel", "à la dernière requête."],
 		intro:
 			"Développeur full stack avec près de 4 ans d'expérience entre une startup, une grande banque française et une mission freelance 100 % à distance. Je livre des fonctionnalités de bout en bout, de React aux APIs (NestJS, Spring Boot) et aux bases de données.",
 		availability:
@@ -60,24 +59,6 @@ export const fr: Dictionary = {
 			{ label: "Disponible", value: "VIE · mobilité internationale" },
 			{ label: "Langues", value: "Français natif · anglais professionnel" },
 			{ label: "Mode de travail", value: "100 % remote ou hybride" },
-		],
-		principles: [
-			{
-				title: "Une fonctionnalité entière, pas un ticket",
-				text: "Je prends un sujet de la maquette Figma à la mise en production : l'interface, l'API, les requêtes et les tests.",
-			},
-			{
-				title: "Le métier avant le code",
-				text: "Je cherche d'abord à comprendre à quoi sert la fonctionnalité et qui s'en sert. C'est ce qu'un Product Owner a retenu dans sa recommandation.",
-			},
-			{
-				title: "Livrer souvent, sans casser",
-				text: "Feature flags, tests automatisés, quality gates et CI/CD : c'est ce qui permet de mettre en production régulièrement.",
-			},
-			{
-				title: "L'IA comme outil de travail",
-				text: "J'utilise Claude Code tous les jours et je construis mes propres outils avec : agents, routines planifiées, génération de documents.",
-			},
 		],
 	},
 	expertise: {
@@ -122,8 +103,6 @@ export const fr: Dictionary = {
 		site: "Voir le site",
 		privateNote: "Projet personnel · code privé",
 		architecture: "Architecture",
-		context: "Contexte",
-		built: "Ce que j'ai construit",
 		items: [
 			{
 				category: "SaaS · Freelance",
@@ -356,5 +335,5 @@ export const fr: Dictionary = {
 			"Autre",
 		],
 	},
-	footer: { tagline: "Paris & remote", backToTop: "Retour en haut" },
+	footer: { tagline: "Paris & remote" },
 };
