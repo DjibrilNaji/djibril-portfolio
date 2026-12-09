@@ -8,7 +8,7 @@ export function LanguageSwitch({ section }: { section: string }) {
 	return (
 		<nav
 			aria-label={t.language.label}
-			className="flex h-11 shrink-0 items-center rounded-lg border border-line px-1"
+			className="flex h-11 shrink-0 items-center rounded-full border border-line px-1"
 		>
 			{languages.map((code) => {
 				const current = code === lang;
@@ -20,7 +20,7 @@ export function LanguageSwitch({ section }: { section: string }) {
 						hrefLang={code}
 						lang={code}
 						aria-current={current ? "page" : undefined}
-						className={`label inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-2 transition ${
+						className={`label inline-flex h-9 min-w-9 items-center justify-center rounded-full px-2 transition ${
 							current ? "bg-ink text-on-ink" : "text-muted hover:text-ink"
 						}`}
 					>

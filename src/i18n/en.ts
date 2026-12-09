@@ -13,7 +13,6 @@ export const en: Dictionary = {
 		about: "About",
 		expertise: "Expertise",
 		projects: "Work",
-		architecture: "Architecture",
 		experience: "Experience",
 		reviews: "Reviews",
 		contact: "Contact",
@@ -39,8 +38,7 @@ export const en: Dictionary = {
 	marquee: "Technologies and tools I use",
 	hero: {
 		eyebrow: "Hello, my name is",
-		pitch:
-			"I design, build and ship complete web applications: React interfaces, NestJS and Spring Boot APIs, PostgreSQL databases, tests and CI/CD.",
+		tagline: ["From the first pixel", "to the last query."],
 		intro:
 			"Full stack developer with nearly 4 years of experience across a startup, a major French bank and a fully remote freelance role. I ship features end to end, from React to APIs (NestJS, Spring Boot) and databases.",
 		availability:
@@ -83,100 +81,42 @@ export const en: Dictionary = {
 		],
 	},
 	expertise: {
-		eyebrow: "Tech stack",
-		title: "What I use, and where",
+		eyebrow: "Expertise",
+		title: "What I build",
 		intro:
-			"Each technology is tied to the project or company where I used it. No skill percentages: context says more.",
-		usedOn: "Used on",
-		toolsLabel: "Methods and tools",
+			"I work on the whole path of a feature: the interface, the API, the database, then tests and release.",
+		provenAt: "Used at",
+		toolsLabel: "Day to day",
 		items: [
 			{
-				title: "Frontend",
+				title: "Web interfaces",
 				description:
-					"Data-dense interfaces: shared filters, detail views, design system, from desktop to mobile.",
+					"Data-heavy interfaces that stay fast and readable: shared filters, detail views, design system, from desktop to mobile.",
+				proof: "TrendTrack · Société Générale · JProject",
 			},
 			{
-				title: "Backend",
+				title: "Back end & APIs",
 				description:
-					"Structured, secured REST APIs, from data modelling to authentication.",
+					"Well-structured, secure REST APIs, from data modelling to authentication.",
+				proof: "TrendTrack · Société Générale · Lootopia",
 			},
 			{
-				title: "Databases",
+				title: "Data",
 				description:
-					"Relational and analytical databases, versioned migrations, queries over large volumes.",
+					"Relational and analytical databases, queries over large volumes, caching and job queues.",
+				proof: "TrendTrack · E-commerce AI Company",
 			},
 			{
-				title: "Testing and quality",
+				title: "Quality & delivery",
 				description:
-					"Unit and end-to-end tests, quality gates before every release.",
-			},
-			{
-				title: "DevOps and delivery",
-				description:
-					"Continuous integration, containers and progressive delivery behind feature flags.",
-			},
-		],
-	},
-	engineering: {
-		eyebrow: "Architecture and engineering",
-		title: "How I build",
-		intro:
-			"Four mechanisms taken from my projects and roles, as they actually work.",
-		viewFile: "View the file on GitHub",
-		items: [
-			{
-				title: "JWT authentication with a second factor",
-				source: "Lootopia · Spring Security",
-				text: "The JWT travels in a cookie and is validated by a Spring Security filter on every request. Sessions are stored in the database and sign-in can require a code sent by email.",
-				steps: [
-					"Request",
-					"accessToken cookie",
-					"JwtAuthFilter",
-					"SecurityContext",
-					"Controller",
-				],
-			},
-			{
-				title: "AI router with a local fallback",
-				source: "E-commerce AI Company · FastAPI",
-				text: "Agent tasks go through a PostgreSQL queue that resumes after a restart. The router calls Gemini first and switches to a local model if the API stops responding.",
-				steps: [
-					"Task",
-					"PostgreSQL queue",
-					"Worker",
-					"Gemini → Ollama",
-					"Result",
-				],
-			},
-			{
-				title: "Real-time dashboard without polling",
-				source: "E-commerce AI Company · Next.js",
-				text: "Every state change in the database is published with LISTEN/NOTIFY, then pushed to the browser over Server-Sent Events.",
-				steps: [
-					"Database write",
-					"NOTIFY",
-					"LISTEN (API)",
-					"Server-Sent Events",
-					"Dashboard",
-				],
-			},
-			{
-				title: "Safe releases",
-				source: "Société Générale · MyNPSC",
-				text: "Every change goes through automated tests and a SonarQube quality gate before the GitHub CI/CD deploys it.",
-				steps: [
-					"Pull request",
-					"Jest · Cypress · JUnit",
-					"SonarQube quality gate",
-					"GitHub CI/CD",
-					"Production",
-				],
+					"Automated tests, quality gates and CI/CD to ship often without breaking production.",
+				proof: "Société Générale · TrendTrack",
 			},
 		],
 	},
 	projects: {
 		eyebrow: "Projects",
-		title: "Case studies",
+		title: "What I've built",
 		cta: "All my GitHub repositories",
 		code: "View code",
 		site: "Visit site",
@@ -184,7 +124,6 @@ export const en: Dictionary = {
 		architecture: "Architecture",
 		context: "Context",
 		built: "What I built",
-		quality: "Tests and tooling",
 		items: [
 			{
 				category: "SaaS · Freelance",

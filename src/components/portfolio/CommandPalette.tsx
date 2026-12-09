@@ -119,7 +119,7 @@ export function CommandPalette() {
 				onClick={show}
 				aria-label={t.palette.open}
 				aria-keyshortcuts="Meta+K Control+K"
-				className="hidden h-11 shrink-0 items-center gap-2 rounded-lg border border-line pr-2.5 pl-3.5 text-muted transition hover:border-ink hover:text-ink sm:inline-flex"
+				className="hidden h-11 shrink-0 items-center gap-2 rounded-full border border-line pr-2.5 pl-3.5 text-muted transition hover:border-ink hover:text-ink sm:inline-flex"
 			>
 				<Icon name="search" size={16} />
 				<kbd className="label">{mod} K</kbd>

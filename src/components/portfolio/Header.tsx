@@ -8,11 +8,10 @@ import { container, Icon, iconButton } from "./ui";
 
 export const sections = [
 	{ id: "top", key: "top" },
+	{ id: "a-propos", key: "about" },
 	{ id: "expertise", key: "expertise" },
 	{ id: "projets", key: "projects" },
-	{ id: "architecture", key: "architecture" },
 	{ id: "experience", key: "experience" },
-	{ id: "a-propos", key: "about" },
 	{ id: "avis", key: "reviews" },
 	{ id: "contact", key: "contact" },
 ] as const;
@@ -64,26 +63,28 @@ export function Header() {
 				>
 					<a
 						href="#top"
-						className="flex min-h-11 shrink-0 items-center font-mono text-sm font-semibold whitespace-nowrap"
+						className="font-display flex min-h-11 shrink-0 items-center gap-2 text-2xl leading-none whitespace-nowrap"
 					>
-						<span aria-hidden="true" className="text-accent">
-							~/
-						</span>
-						{profile.firstName.toLowerCase()}-{profile.lastName.toLowerCase()}
+						{profile.firstName} {profile.lastName}
+						<span
+							aria-hidden="true"
+							className="mt-2 size-1.5 rounded-full bg-accent"
+						/>
 					</a>
 					<nav aria-label={t.nav.label} className="hidden xl:block">
-						<ul className="m-0 flex list-none items-center gap-6 p-0">
-							{links.map((section) => (
+						<ul className="m-0 flex list-none items-center gap-7 p-0">
+							{links.map((section, i) => (
 								<li key={section.id}>
 									<a
 										href={`#${section.id}`}
 										aria-current={active === section.id ? "true" : undefined}
-										className={`inline-flex min-h-11 items-center text-sm font-medium whitespace-nowrap transition-colors ${
+										className={`label link inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap transition-colors ${
 											active === section.id
 												? "text-ink"
 												: "text-muted hover:text-ink"
 										}`}
 									>
+										<span className="text-accent">0{i + 1}</span>
 										{t.nav[section.key]}
 									</a>
 								</li>
@@ -133,9 +134,7 @@ export function Header() {
 									className="flex items-baseline gap-4 py-4"
 								>
 									<span className="label text-accent">0{i + 1}</span>
-									<span className="text-2xl font-semibold tracking-tight">
-										{t.nav[section.key]}
-									</span>
+									<span className="display text-5xl">{t.nav[section.key]}</span>
 								</a>
 							</li>
 						))}

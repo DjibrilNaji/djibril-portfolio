@@ -25,12 +25,12 @@ export const Route = createRootRoute({
 			{ name: "viewport", content: "width=device-width, initial-scale=1" },
 			{
 				name: "theme-color",
-				content: "#fafafa",
+				content: "#f3f0e9",
 				media: "(prefers-color-scheme: light)",
 			},
 			{
 				name: "theme-color",
-				content: "#0a0a0b",
+				content: "#0f0f0e",
 				media: "(prefers-color-scheme: dark)",
 			},
 			{ name: "author", content: "Djibril Naji" },
@@ -72,7 +72,7 @@ function NotFound() {
 			</h1>
 			<Link
 				to="/"
-				className="inline-flex min-h-11 items-center rounded-lg bg-ink px-5 text-sm font-semibold text-on-ink"
+				className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-sm font-semibold text-on-ink"
 			>
 				Retour au portfolio
 			</Link>

@@ -1,8 +1,8 @@
 import { profile, siteUrl } from "#/data/portfolio";
 import { dictionaries, I18nProvider, type Lang, langPaths } from "#/i18n";
 import { About } from "./About";
+import { StackMarquee } from "./Ambient";
 import { Contact } from "./Contact";
-import { Engineering } from "./Engineering";
 import { Experience } from "./Experience";
 import { Expertise } from "./Expertise";
 import { Header } from "./Header";
@@ -17,18 +17,18 @@ export function PortfolioPage({ lang }: { lang: Lang }) {
 		<I18nProvider lang={lang}>
 			<a
 				href="#main"
-				className="sr-only z-[60] rounded-lg bg-ink px-5 py-3 text-sm font-semibold text-on-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
+				className="sr-only z-[60] rounded-full bg-ink px-5 py-3 text-sm font-semibold text-on-ink focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
 			>
 				{t.skipLink}
 			</a>
 			<Header />
 			<main id="main" tabIndex={-1} className="outline-none">
 				<Hero />
+				<StackMarquee />
+				<About />
 				<Expertise />
 				<Projects />
-				<Engineering />
 				<Experience />
-				<About />
 				<Testimonials />
 				<Contact />
 			</main>

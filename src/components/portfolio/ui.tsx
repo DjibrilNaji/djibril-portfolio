@@ -130,7 +130,7 @@ export const external = {
 	rel: "noopener noreferrer",
 } as const;
 
-export const container = "mx-auto w-full max-w-[1200px] px-5 md:px-8";
+export const container = "mx-auto w-full max-w-[1440px] px-5 md:px-10";
 
 // Every section opens the same way: a hairline, its number and its name in mono.
 export function Section({
@@ -152,12 +152,12 @@ export function Section({
 			aria-labelledby={`${id}-label`}
 			className={`scroll-mt-16 ${className}`}
 		>
-			<div className={`${container} py-16 md:py-24`}>
+			<div className={`${container} py-20 md:py-32`}>
 				<p
 					id={`${id}-label`}
-					className="label m-0 mb-8 flex items-center gap-3 border-t border-line pt-5 text-muted md:mb-12"
+					className="label m-0 mb-12 flex items-center gap-4 border-t border-line pt-5 text-muted md:mb-20"
 				>
-					<span className="text-accent">{index} /</span>
+					<span className="text-accent">{index}</span>
 					{label}
 				</p>
 				{children}
@@ -167,80 +167,8 @@ export function Section({
 }
 
 const button =
-	"inline-flex min-h-11 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition";
-export const buttonSolid = `${button} bg-ink text-on-ink hover:opacity-85`;
-export const buttonLine = `${button} border border-line bg-surface text-ink hover:border-muted`;
+	"inline-flex min-h-12 items-center gap-2.5 rounded-full px-6 text-sm font-semibold transition duration-300";
+export const buttonSolid = `${button} bg-ink text-on-ink hover:bg-accent hover:text-white`;
+export const buttonLine = `${button} border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-on-ink`;
 export const iconButton =
-	"inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-line bg-surface text-ink transition hover:border-muted";
-
-/** Section heading plus its one-paragraph introduction. */
-export function SectionIntro({
-	title,
-	children,
-}: {
-	title: string;
-	children?: ReactNode;
-}) {
-	return (
-		<div className="mb-10 max-w-2xl md:mb-14">
-			<h2 className="display m-0 text-3xl md:text-[2.75rem]">{title}</h2>
-			{children && (
-				<p className="m-0 mt-4 text-lg leading-relaxed text-body">{children}</p>
-			)}
-		</div>
-	);
-}
-
-/** Editor-style window: a title bar with the file name, then the content. */
-export function Window({
-	title,
-	children,
-	className = "",
-}: {
-	title: string;
-	children: ReactNode;
-	className?: string;
-}) {
-	return (
-		<div className={`panel overflow-hidden ${className}`}>
-			<div className="flex items-center gap-3 border-b border-line px-4 py-2.5">
-				<span aria-hidden="true" className="flex gap-1.5">
-					<i className="size-2.5 rounded-full bg-line" />
-					<i className="size-2.5 rounded-full bg-line" />
-					<i className="size-2.5 rounded-full bg-line" />
-				</span>
-				<span className="truncate font-mono text-xs text-muted">{title}</span>
-			</div>
-			{children}
-		</div>
-	);
-}
-
-/** Boxes joined by arrows; a dot runs along each connector to show the direction of flow. */
-export function Flow({ steps }: { steps: string[] }) {
-	return (
-		<ol className="m-0 flex list-none flex-col p-0 md:flex-row md:items-stretch">
-			{steps.map((step, i) => (
-				<li
-					key={step}
-					className="flex flex-col md:flex-1 md:flex-row md:items-center"
-				>
-					{i > 0 && (
-						<span
-							aria-hidden="true"
-							className="relative mx-auto h-4 w-px bg-line md:mx-0 md:h-px md:w-auto md:min-w-4 md:flex-1"
-						>
-							<span
-								className="packet absolute -top-[2.5px] hidden size-1.5 rounded-full bg-accent md:block"
-								style={{ "--i": i } as React.CSSProperties}
-							/>
-						</span>
-					)}
-					<span className="rounded-md border border-line bg-ground px-3 py-2 text-center font-mono text-xs font-medium whitespace-nowrap">
-						{step}
-					</span>
-				</li>
-			))}
-		</ol>
-	);
-}
+	"inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-line text-ink transition hover:border-ink";
