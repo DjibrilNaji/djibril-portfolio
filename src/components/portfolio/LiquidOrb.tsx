@@ -1,8 +1,8 @@
 import { useEffect, useRef } from "react";
 
-// Raymarched liquid metaballs behind the portrait: plain WebGL, no 3D library.
-// It reacts to the pointer, ripples on tap, pauses off screen, and steps down
-// (then gives up for the CSS glow underneath) on devices that can't keep up.
+// Raymarched liquid sculpture: plain WebGL, no 3D library.
+// It turns with the pointer, ripples on tap, pauses off screen, and steps down
+// (then fades out for good) on devices that can't keep up.
 
 const vertex = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
 
@@ -40,9 +40,8 @@ vec3 nor(vec3 p){
 }
 
 void main(){
-  // The orb sits on the portrait's lower-left corner, half over the frame.
-  vec2 uv=(gl_FragCoord.xy-.5*uRes)/min(uRes.x,uRes.y)-vec2(-.27,-.2);
-  vec3 ro=vec3(0.,0.,4.);
+  vec2 uv=(gl_FragCoord.xy-.5*uRes)/min(uRes.x,uRes.y);
+  vec3 ro=vec3(0.,0.,2.7);
   vec3 rd=normalize(vec3(uv,-1.25));
   vec3 l=normalize(vec3(-.5,.8,.6));
   float ax=uMouse.x*.8+uTime*.1, ay=-uMouse.y*.55;
@@ -56,28 +55,28 @@ void main(){
     m=min(m,d);
     if(d<.001){hit=true;break;}
     t+=d*.85;
-    if(t>8.)break;
+    if(t>6.)break;
   }
 
-  vec3 cV=vec3(.55,.4,.98), cB=vec3(.4,.6,1.), cP=vec3(1.,.68,.9);
+  // Glossy ink on paper, bone on ink; the accent only shows on the rim.
+  vec3 body=mix(vec3(.07,.07,.065),vec3(.93,.91,.86),uDark);
+  vec3 acc=mix(vec3(.84,.22,.04),vec3(1.,.42,.24),uDark);
   vec4 o=vec4(0.);
   if(hit){
     vec3 p=ro+rd*t, n=nor(p);
-    float fr=pow(1.-max(dot(n,-rd),0.),2.5);
-    float k=n.y*.5+.5+.15*sin(uTime*.6+p.x*2.5);
-    vec3 col=mix(cV,cB,smoothstep(.1,.9,k));
-    col=mix(col,cP,fr*.75);
+    float fr=pow(1.-max(dot(n,-rd),0.),3.);
     float dif=max(dot(n,l),0.);
-    float spe=pow(max(dot(reflect(rd,n),l),0.),48.);
-    col=col*(.45+.65*dif)*mix(1.,.85,uDark)+spe+fr*.2;
+    float spe=pow(max(dot(reflect(rd,n),l),0.),64.);
+    vec3 col=body*(.5+.5*dif);
+    col+=mix(.16,-.1,uDark)*smoothstep(-.3,1.,n.y);
+    col=mix(col,acc,fr*.85);
+    col+=spe*mix(.85,.5,uDark);
     o=vec4(col,1.);
+  }else{
+    // one-pixel soft edge instead of a hard silhouette
+    float a=smoothstep(.012,0.,m);
+    o=vec4(acc*a,a);
   }
-  // Soft halo, faded out before the canvas edges so its rectangle never shows
-  vec2 q=gl_FragCoord.xy/uRes;
-  float edge=smoothstep(0.,.15,q.x)*smoothstep(1.,.85,q.x)*smoothstep(0.,.15,q.y)*smoothstep(1.,.85,q.y);
-  float g=exp(-m*6.)*mix(.3,.5,uDark)*edge;
-  o.rgb+=mix(cV,cB,.4)*g*(1.-o.a);
-  o.a+=g*(1.-o.a);
   gl_FragColor=o;
 }`;
 
@@ -94,7 +93,14 @@ function canRender() {
 	);
 }
 
-export function LiquidOrb() {
+export function LiquidOrb({
+	className = "",
+	invert = false,
+}: {
+	className?: string;
+	/** Set inside an `.inverse` block, where the palette is flipped. */
+	invert?: boolean;
+}) {
 	const ref = useRef<HTMLCanvasElement>(null);
 
 	useEffect(() => {
@@ -207,7 +213,9 @@ export function LiquidOrb() {
 				gl.uniform1f(uPulse, pulse);
 				gl.uniform1f(
 					uDark,
-					document.documentElement.classList.contains("dark") ? 1 : 0,
+					document.documentElement.classList.contains("dark") !== invert
+						? 1
+						: 0,
 				);
 				gl.drawArrays(gl.TRIANGLES, 0, 3);
 				canvas.style.opacity = "1";
@@ -233,14 +241,14 @@ export function LiquidOrb() {
 			(window.cancelIdleCallback ?? clearTimeout)(handle);
 			stop();
 		};
-	}, []);
+	}, [invert]);
 
 	return (
 		// biome-ignore lint/a11y/noAriaHiddenOnFocusable: decorative canvas, never focusable
 		<canvas
 			ref={ref}
 			aria-hidden="true"
-			className="pointer-events-none absolute -inset-[16%] size-[132%] opacity-0 transition-opacity duration-1000"
+			className={`pointer-events-none opacity-0 transition-opacity duration-1000 ${className}`}
 		/>
 	);
 }
@@ -260,7 +268,10 @@ function link(gl: WebGLRenderingContext) {
 		gl.attachShader(program, shader);
 	}
 	gl.linkProgram(program);
-	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
+	if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+		console.warn("LiquidOrb shader:", gl.getProgramInfoLog(program));
+		return null;
+	}
 	// biome-ignore lint/correctness/useHookAtTopLevel: WebGL call, not a React hook
 	gl.useProgram(program);
 	return program;

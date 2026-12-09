@@ -1,7 +1,9 @@
 import { profile, trustedBy } from "#/data/portfolio";
 import { useI18n } from "#/i18n";
 import { LiquidOrb } from "./LiquidOrb";
-import { Eyebrow, external, Icon, pillDark, pillGlass } from "./ui";
+import { buttonLine, buttonSolid, container, external, Icon } from "./ui";
+
+const step = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export function Hero() {
 	const { t } = useI18n();
@@ -9,156 +11,123 @@ export function Hero() {
 	return (
 		<section
 			id="top"
-			className="glass relative scroll-mt-28 overflow-hidden rounded-[var(--radius-panel)] px-6 pt-10 pb-8 md:px-12 md:pt-16"
+			className="relative flex min-h-svh flex-col overflow-hidden pt-16"
 		>
-			<div className="grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,480px)]">
-				<div className="rise flex flex-col gap-6">
-					<Eyebrow>{t.hero.eyebrow}</Eyebrow>
-					<div className="flex flex-col gap-2">
-						<h1
-							aria-label={`${profile.firstName} ${profile.lastName}`}
-							className="m-0 text-5xl font-extrabold tracking-tight md:text-[64px] md:leading-[1.05]"
+			<div
+				className={`${container} relative flex flex-1 flex-col justify-between gap-10 pt-8 pb-8 md:pt-12`}
+			>
+				<div className="label flex flex-wrap items-center justify-between gap-x-8 gap-y-2 text-muted">
+					<p className="rise m-0" style={step(0)}>
+						{profile.title}
+					</p>
+					<p className="rise m-0 flex items-center gap-2" style={step(1)}>
+						<span
+							aria-hidden="true"
+							className="size-2 animate-pulse rounded-full bg-accent motion-reduce:animate-none"
+						/>
+						{t.about.facts[1].value}
+					</p>
+					<p className="rise m-0 max-sm:hidden" style={step(2)}>
+						{profile.location}
+					</p>
+				</div>
+
+				{/* The name frames the sculpture: first name left, last name right, object between */}
+				<div className="relative">
+					<h1
+						aria-label={`${profile.firstName} ${profile.lastName}`}
+						className="display m-0 flex flex-col text-[clamp(5rem,min(24vw,27svh),20rem)] leading-[0.8]"
+					>
+						<span className="drift-left">
+							<SplitLetters text={profile.firstName} />
+						</span>
+						<span className="drift-right self-end italic">
+							<SplitLetters
+								text={profile.lastName}
+								offset={profile.firstName.length}
+							/>
+						</span>
+					</h1>
+					<LiquidOrb className="absolute aspect-square max-md:-top-[55%] max-md:-right-[22vw] max-md:w-[60vw] md:top-1/2 md:left-1/2 md:w-[min(62svh,640px)] md:-translate-x-1/2 md:-translate-y-1/2" />
+				</div>
+
+				<div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+					<div className="flex flex-col gap-5 lg:col-span-5">
+						<p
+							className="display rise m-0 text-4xl md:text-5xl"
+							style={step(3)}
 						>
-							<SplitLetters text={`${profile.firstName} ${profile.lastName}`} />
-						</h1>
-						<p className="text-gradient text-gradient-live m-0 text-3xl font-bold tracking-tight md:text-[34px] lg:text-[30px] xl:text-[38px]">
-							{profile.title}
+							{t.hero.tagline[0]}
+							<br />
+							<span className="text-accent italic">{t.hero.tagline[1]}</span>
+						</p>
+						<div className="rise flex flex-wrap gap-3" style={step(5)}>
+							<a href="#projets" className={buttonSolid}>
+								{t.hero.ctaProjects} <Icon name="arrowDown" size={16} />
+							</a>
+							<a href="#contact" className={buttonLine}>
+								{t.hero.ctaContact} <Icon name="mail" size={16} />
+							</a>
+						</div>
+					</div>
+
+					<div
+						className="rise flex items-start gap-4 lg:col-span-4 lg:col-start-7"
+						style={step(4)}
+					>
+						<img
+							src="/djibril-480.webp"
+							alt={t.hero.portraitAlt}
+							width={480}
+							height={480}
+							decoding="async"
+							className="size-16 shrink-0 rounded-full object-cover grayscale"
+						/>
+						<p className="m-0 text-base leading-relaxed text-body">
+							{t.hero.intro}
 						</p>
 					</div>
-					<p className="m-0 max-w-[520px] text-base leading-relaxed text-body md:text-lg">
-						{t.hero.intro}
-					</p>
-					<p className="m-0 inline-flex max-w-[560px] items-start gap-2 self-start rounded-2xl bg-violet-soft px-4 py-2.5 text-sm font-semibold text-violet">
-						<Icon name="mapPin" size={16} className="mt-0.5 shrink-0" />
-						{t.hero.availability}
-					</p>
-					<div className="flex flex-wrap gap-3">
-						<a href="#projets" className={pillDark}>
-							{t.hero.ctaProjects} <Icon name="arrowUpRight" size={16} />
-						</a>
-						<a href="#contact" className={pillGlass}>
-							{t.hero.ctaContact} <Icon name="mail" size={16} />
-						</a>
-					</div>
-					<div className="mt-6 flex flex-col gap-3">
-						<span className="text-sm font-medium text-muted">
-							{t.hero.trustedBy}
-						</span>
-						<ul className="m-0 flex list-none flex-wrap items-center gap-x-8 gap-y-2 p-0">
-							{trustedBy.map((company) => {
-								const content = (
-									<>
-										{company.logo ? (
-											<img
-												src={company.logo}
-												alt=""
-												width={28}
-												height={28}
-												loading="lazy"
-												className="size-7 rounded-md"
-											/>
-										) : (
-											<span className="flex size-7 items-center justify-center rounded-md bg-violet-soft text-xs font-extrabold text-violet">
-												{company.name[0]}
-											</span>
-										)}
-										{company.name}
-									</>
-								);
-								return (
-									<li
-										key={company.name}
-										className="text-lg font-bold tracking-tight text-faint"
-									>
-										{company.url ? (
-											<a
-												href={company.url}
-												{...external}
-												className="flex items-center gap-2.5 transition hover:text-ink"
-											>
-												{content}
-											</a>
-										) : (
-											<span className="flex items-center gap-2.5">
-												{content}
-											</span>
-										)}
-									</li>
-								);
-							})}
+
+					<div
+						className="rise flex flex-col gap-3 lg:col-span-2 lg:col-start-11"
+						style={step(6)}
+					>
+						<span className="label text-muted">{t.hero.trustedBy}</span>
+						<ul className="m-0 flex list-none flex-wrap gap-x-5 gap-y-2 p-0 lg:flex-col">
+							{trustedBy.map((company) => (
+								<li key={company.name} className="text-sm font-semibold">
+									{company.url ? (
+										<a href={company.url} {...external} className="link">
+											{company.name}
+										</a>
+									) : (
+										company.name
+									)}
+								</li>
+							))}
 						</ul>
 					</div>
 				</div>
-
-				<Portrait />
 			</div>
 		</section>
 	);
 }
 
 // Each letter animates on its own; screen readers get the h1's aria-label instead.
-function SplitLetters({ text }: { text: string }) {
+function SplitLetters({ text, offset = 0 }: { text: string; offset?: number }) {
 	return (
 		<span aria-hidden="true">
 			{[...text].map((char, i) => (
 				<span
 					// biome-ignore lint/suspicious/noArrayIndexKey: static text, letters repeat
 					key={i}
-					className="letter"
-					style={{ "--i": i } as React.CSSProperties}
+					className="letter-mask"
 				>
-					{char === " " ? "\u00a0" : char}
+					<span className="letter" style={step(offset + i)}>
+						{char}
+					</span>
 				</span>
 			))}
 		</span>
-	);
-}
-
-function Portrait() {
-	const { t } = useI18n();
-
-	return (
-		<div
-			className="rise relative mx-auto w-full max-w-[440px] pt-6 pr-6 pb-10 pl-2 sm:pl-8"
-			style={{ animationDelay: "120ms" }}
-		>
-			<div
-				aria-hidden="true"
-				className="orb-fallback pointer-events-none absolute inset-[4%] rounded-full"
-			/>
-			<div className="glass-strong relative aspect-[4/4.4] overflow-hidden rounded-[48px] p-2">
-				<div className="h-full w-full overflow-hidden rounded-[40px] bg-gradient-to-br from-[#e9e4ff] via-[#f4f2fb] to-[#dfe6ff] dark:from-[#241c4a] dark:via-[#15142a] dark:to-[#1a2250]">
-					<img
-						src="/djibril-720.webp"
-						srcSet={profile.photoSrcSet}
-						sizes={profile.photoSizes}
-						alt={t.hero.portraitAlt}
-						width={720}
-						height={720}
-						fetchPriority="high"
-						decoding="async"
-						className="h-full w-full object-cover"
-					/>
-				</div>
-			</div>
-
-			<LiquidOrb />
-
-			<div className="glass-float absolute top-0 right-0 flex flex-col items-center rounded-2xl px-5 py-4 text-center">
-				<span className="text-4xl font-extrabold tracking-tight">~4</span>
-				<span className="text-sm leading-tight font-medium text-body">
-					{t.hero.yearsLabel[0]}
-					<br />
-					{t.hero.yearsLabel[1]}
-				</span>
-			</div>
-
-			<div className="glass-float absolute right-2 bottom-0 flex items-center gap-3 rounded-2xl px-4 py-3">
-				<span className="flex size-10 items-center justify-center rounded-xl bg-violet-soft text-violet">
-					<Icon name="graduation" size={20} />
-				</span>
-				<span className="text-base font-bold">{t.hero.promoTitle}</span>
-			</div>
-		</div>
 	);
 }
